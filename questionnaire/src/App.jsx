@@ -46,6 +46,14 @@ function App() {
     let isActive = true
 
     async function loadSurveys() {
+      if (!supabase) {
+        if (isActive) {
+          setError('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.')
+          setIsLoading(false)
+        }
+        return
+      }
+
       try {
         const { data, error: loadError } = await supabase
           .from('polls')
@@ -83,6 +91,12 @@ function App() {
   async function createSurvey() {
     setIsCreating(true)
     setError('')
+
+    if (!supabase) {
+      setError('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.')
+      setIsCreating(false)
+      return
+    }
 
     let unnamedNumber = 1
     while (
@@ -125,6 +139,11 @@ function App() {
 
   async function deleteSurvey(id) {
     setError('')
+
+    if (!supabase) {
+      setError('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.')
+      return
+    }
 
     try {
       const { error: deleteError } = await supabase
