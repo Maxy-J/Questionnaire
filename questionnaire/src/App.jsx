@@ -210,7 +210,9 @@ function App() {
             </button>
           </div>
 
-          {error && <p role="alert">{error}</p>}
+          {error && !error.startsWith('Supabase is not configured.') && (
+            <p role="alert">{error}</p>
+          )}
           {isLoading && <p>Loading saved polls...</p>}
 
           <div className="survey-list">
