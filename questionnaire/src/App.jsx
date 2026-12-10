@@ -11,22 +11,22 @@ const EXAMPLE_SURVEYS = [
     options: ['Science', 'Math', 'English', 'History'],
     isExample: true,
   },
-  {
-    id: 'example-weekend-activity',
-    title: 'Best weekend activity',
-    date: 'November 12, 2026',
-    question: 'How do you most like to spend your weekend?',
-    options: ['Playing sports', 'Reading', 'Gaming', 'Spending time with friends'],
-    isExample: true,
-  },
-  {
-    id: 'example-school-lunch',
-    title: 'Favorite school lunch',
-    date: 'November 11, 2026',
-    question: 'Which lunch would you choose?',
-    options: ['Pizza', 'Pasta', 'Tacos', 'Salad'],
-    isExample: true,
-  },
+  // {
+  //   id: 'example-weekend-activity',
+  //   title: 'Best weekend activity',
+  //   date: 'November 12, 2026',
+  //   question: 'How do you most like to spend your weekend?',
+  //   options: ['Playing sports', 'Reading', 'Gaming', 'Spending time with friends'],
+  //   isExample: true,
+  // },
+  // {
+  //   id: 'example-school-lunch',
+  //   title: 'Favorite school lunch',
+  //   date: 'November 11, 2026',
+  //   question: 'Which lunch would you choose?',
+  //   options: ['Pizza', 'Pasta', 'Tacos', 'Salad'],
+  //   isExample: true,
+  // },
 ]
 
 function getErrorMessage(error) {
@@ -48,7 +48,6 @@ function App() {
     async function loadSurveys() {
       if (!supabase) {
         if (isActive) {
-          setError('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.')
           setIsLoading(false)
         }
         return
@@ -93,7 +92,9 @@ function App() {
     setError('')
 
     if (!supabase) {
-      setError('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.')
+      setError(
+        'Add your Supabase project URL and publishable key to questionnaire/.env.local, then restart the dev server.'
+      )
       setIsCreating(false)
       return
     }
@@ -141,7 +142,9 @@ function App() {
     setError('')
 
     if (!supabase) {
-      setError('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local.')
+      setError(
+        'Add your Supabase project URL and publishable key to questionnaire/.env.local, then restart the dev server.'
+      )
       return
     }
 
@@ -210,9 +213,7 @@ function App() {
             </button>
           </div>
 
-          {error && !error.startsWith('Supabase is not configured.') && (
-            <p role="alert">{error}</p>
-          )}
+          {error && <p role="alert">{error}</p>}
           {isLoading && <p>Loading saved polls...</p>}
 
           <div className="survey-list">
