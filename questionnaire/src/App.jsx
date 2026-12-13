@@ -2,39 +2,12 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import './App.css'
 
-const EXAMPLE_SURVEYS = [
-  {
-    id: 'example-favorite-subject',
-    title: 'Favorite school subject',
-    date: 'November 13, 2026',
-    question: 'Which subject do you enjoy the most?',
-    options: ['Science', 'Math', 'English', 'History'],
-    isExample: true,
-  },
-  // {
-  //   id: 'example-weekend-activity',
-  //   title: 'Best weekend activity',
-  //   date: 'November 12, 2026',
-  //   question: 'How do you most like to spend your weekend?',
-  //   options: ['Playing sports', 'Reading', 'Gaming', 'Spending time with friends'],
-  //   isExample: true,
-  // },
-  // {
-  //   id: 'example-school-lunch',
-  //   title: 'Favorite school lunch',
-  //   date: 'November 11, 2026',
-  //   question: 'Which lunch would you choose?',
-  //   options: ['Pizza', 'Pasta', 'Tacos', 'Salad'],
-  //   isExample: true,
-  // },
-]
-
 function getErrorMessage(error) {
   return error instanceof Error ? error.message : String(error)
 }
 
 function App() {
-  const [surveys, setSurveys] = useState(EXAMPLE_SURVEYS)
+  const [surveys, setSurveys] = useState([])
   const [newSurveyTitle, setNewSurveyTitle] = useState('')
   const [selectedSurvey, setSelectedSurvey] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
@@ -69,9 +42,7 @@ function App() {
             date:
               poll.poll_date ??
               new Date(poll.created_at).toLocaleDateString(),
-            isExample: false,
           })),
-          ...EXAMPLE_SURVEYS,
         ])
       } catch (loadError) {
         if (isActive) setError(getErrorMessage(loadError))
@@ -125,7 +96,6 @@ function App() {
         title: data.title,
         date:
           data.poll_date ?? new Date(data.created_at).toLocaleDateString(),
-        isExample: false,
       }
 
       setSurveys((currentSurveys) => [createdSurvey, ...currentSurveys])
@@ -216,23 +186,22 @@ function App() {
           {error && <p role="alert">{error}</p>}
           {isLoading && <p>Loading saved polls...</p>}
 
+          <div className="search-surveys">
+            <input
+              type="search"
+              aria-label="Search surveys"
+              placeholder="Search your surveys..."
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+            />
+          </div>
           <div className="survey-list">
-            <div className="search-surveys">
-              <input
-                type="search"
-                aria-label="Search surveys"
-                placeholder="Search your surveys..."
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-              />
-            </div>
             <div className="survey-grid">
               {filteredSurveys.map((survey) => (
                 <SurveyCard
                   key={survey.id}
                   title={survey.title}
                   date={survey.date}
-                  isExample={survey.isExample}
                   deleteSurvey={() => deleteSurvey(survey.id)}
                   openSurvey={() => setSelectedSurvey(survey)}
                 />
@@ -248,7 +217,7 @@ function App() {
   )
 }
 
-function SurveyCard({ title, date, isExample, deleteSurvey, openSurvey }) {
+function SurveyCard({ title, date, deleteSurvey, openSurvey }) {
   function handleDelete() {
     if (window.confirm('Are you sure you want to delete this survey?')) {
       deleteSurvey()
@@ -258,16 +227,13 @@ function SurveyCard({ title, date, isExample, deleteSurvey, openSurvey }) {
   return (
     <div className="survey-card">
       <h2>{title}</h2>
-      {isExample && <p>Example poll</p>}
       <p>Last modified: {date}</p>
       <button className="open-button" onClick={openSurvey}>
         Open Survey
       </button>
-      {!isExample && (
-        <button className="delete-button" onClick={handleDelete}>
-          Delete
-        </button>
-      )}
+      <button className="delete-button" onClick={handleDelete}>
+        Delete
+      </button>
     </div>
   )
 }
