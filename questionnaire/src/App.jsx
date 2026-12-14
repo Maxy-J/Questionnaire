@@ -198,39 +198,153 @@ function App() {
     survey.title.toLowerCase().includes(normalizedSearchTerm)
   )
 
-  // Survey Builder
   return (
     <div className="app">
       {/* Displays the survey builder when a survey is selected. */}
       {selectedSurvey ? (
+        
         <div className="build-page">
-          {/* Returns the user to the survey library. */}
-          <button onClick={() => setSelectedSurvey(null)}>
-            Back to Survey Library
-          </button>
+          
+          {/* Left sidebar containing available question types. */}
+          <aside className="question-sidebar">
+            <h2>Question Types</h2>
 
-          {/* Displays the selected survey's title and date. */}
-          <h1>{selectedSurvey.title}</h1>
-          <p>Last modified: {selectedSurvey.date}</p>
+            <div className="question-type-list">
+              <div className="question-type">
+                <span>◯</span> Radio
+              </div>
 
-          {/* Displays the survey question and options if they exist. */}
-          {selectedSurvey.question ? (
-            <>
-              <h2>{selectedSurvey.question}</h2>
-              <ul>
-                {selectedSurvey.options.map((option) => (
-                  <li key={option}>{option}</li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <>
-              {/* Placeholder for the survey editing interface. */}
-              <h2>Survey Builder</h2>
-              <p>Your survey editing workspace will go here.</p>
-            </>
-          )}
+              <div className="question-type">
+                <span>□</span> Multi
+              </div>
+
+              <div className="question-type">
+                <span>☆</span> Star
+              </div>
+
+              <div className="question-type">
+                <span>↔</span> Scale
+              </div>
+
+              <div className="question-type">
+                <span>↕</span> Ranking
+              </div>
+
+              <div className="question-type">
+                <span>⊞</span> Matrix
+              </div>
+
+              <div className="question-type">
+                <span>▣</span> Square Select
+              </div>
+
+              <div className="question-type">
+                <span>▱</span> Input
+              </div>
+
+              <div className="question-type">
+                <span>▤</span> Text Area
+              </div>
+
+              <div className="question-type">
+                <span>☆</span> Media
+              </div>
+
+              <div className="question-type">
+                <span>―</span> Separator
+              </div>
+            </div>
+          </aside>
+
+          {/* Main survey editing workspace. */}
+          <main className="survey-workspace">
+
+            {/* Survey title and last modified date. */}
+            <div className="survey-header">
+              <h1>{selectedSurvey.title}</h1>
+              <p>Last modified: {selectedSurvey.date}</p>
+            </div>
+
+            {/* Displays the first survey question. */}
+            <div className="survey-question">
+              <h2>Question 1</h2>
+
+              {selectedSurvey.question ? (
+                <>
+                  <h3>{selectedSurvey.question}</h3>
+
+                  <div className="survey-options">
+                    {selectedSurvey.options?.map((option) => (
+                      <div className="survey-option" key={option}>
+                        <span className="radio-circle"></span>
+                        {option}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p>Your question will appear here.</p>
+              )}
+            </div>
+
+            {/* Main editing area. */}
+            <div className="survey-edit-area">
+
+              {/* Large editing section. */}
+              <div className="survey-edit-box">
+              </div>
+
+              {/* Two bottom sections. */}
+              <div className="survey-bottom-boxes">
+
+                <div className="survey-action-box">
+                </div>
+
+                <div className="survey-action-box">
+                  <span className="delete-icon">🗑</span>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Returns to the survey library. */}
+            <button
+              className="survey-back-button"
+              onClick={() => setSelectedSurvey(null)}
+            >
+              ← Back
+            </button>
+
+          </main>
         </div>
+        // <div className="build-page">
+        //   {/* Returns the user to the survey library. */}
+        //   <button onClick={() => setSelectedSurvey(null)}>
+        //     Back to Survey Library
+        //   </button>
+
+        //   {/* Displays the selected survey's title and date. */}
+        //   <h1>{selectedSurvey.title}</h1>
+        //   <p>Last modified: {selectedSurvey.date}</p>
+
+        //   {/* Displays the survey question and options if they exist. */}
+        //   {selectedSurvey.question ? (
+        //     <>
+        //       <h2>{selectedSurvey.question}</h2>
+        //       <ul>
+        //         {selectedSurvey.options.map((option) => (
+        //           <li key={option}>{option}</li>
+        //         ))}
+        //       </ul>
+        //     </>
+        //   ) : (
+        //     <>
+        //       {/* Placeholder for the survey editing interface. */}
+        //       <h2>Survey Builder</h2>
+        //       <p>Your survey editing workspace will go here.</p>
+        //     </>
+        //   )}
+        // </div>
       ) : (
         <>
           {/* Main heading and welcome message. */}
