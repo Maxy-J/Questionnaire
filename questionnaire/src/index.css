@@ -1,3 +1,4 @@
+/* Defines the main colors, fonts, and styling variables. */
 :root {
   --text: #169603;
   --text-h: #07be01;
@@ -11,25 +12,31 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
+  /* Defines the fonts used throughout the website. */
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
+  /* Sets the default text size, spacing, and colors. */
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
+
+  /* Improves text rendering and font appearance. */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  /* Reduces the default font size on smaller screens. */
   @media (max-width: 1024px) {
     font-size: 16px;
   }
 }
 
+/* Changes colors and shadows when dark mode is enabled. */
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #169603;
@@ -45,15 +52,18 @@
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 
+  /* Adjusts social button icons for dark mode. */
   #social .button-icon {
     filter: invert(1) brightness(2);
   }
 }
 
+/* Removes the browser's default body margin. */
 body {
   margin: 0;
 }
 
+/* Controls the main application container. */
 #root {
   width: 1126px;
   max-width: 100%;
@@ -66,6 +76,7 @@ body {
   box-sizing: border-box;
 }
 
+/* Sets the shared styling for all main headings. */
 h1,
 h2 {
   font-family: var(--heading);
@@ -73,28 +84,38 @@ h2 {
   color: var(--text-h);
 }
 
+/* Styles the primary heading. */
 h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
   margin: 32px 0;
+
+  /* Adjusts the heading size on smaller screens. */
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
   }
 }
+
+/* Styles secondary headings. */
 h2 {
   font-size: 24px;
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
+
+  /* Reduces secondary heading size on smaller screens. */
   @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
+
+/* Removes default paragraph margins. */
 p {
   margin: 0;
 }
 
+/* Sets the font and shared styling for code and counter elements. */
 code,
 .counter {
   font-family: var(--mono);
@@ -103,6 +124,7 @@ code,
   color: var(--text-h);
 }
 
+/* Styles inline code elements. */
 code {
   font-size: 15px;
   line-height: 135%;
